@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Poultry Farm - Healthy Hens, Healthy Business</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#8B4513',
+                        secondary: '#f59e0b',
+                        dark: '#1f2937',
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style id="app-style">
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8f9fa;
+        }
+
+        .hero-section {
+            position: relative;
+            height: 80vh;
+            min-height: 500px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-overlay {
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .swiper-pagination-bullet {
+            width: 12px;
+            height: 12px;
+            background: #fff;
+            opacity: 0.5;
+        }
+
+        .swiper-pagination-bullet-active {
+            opacity: 1;
+            background: #8B4513;
+        }
+
+        .partners-slider .swiper-slide {
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .partners-slider .swiper-slide img {
+            max-width: 80%;
+            max-height: 80%;
+            object-fit: contain;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .whatsapp-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 999;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+            }
+            
+            70% {
+                box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+            }
+            
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
+
+        .texture-bg {
+            background-image: url('https://cdn.pixabay.com/photo/2016/11/23/15/24/pattern-1853351_1280.jpg');
+            background-repeat: repeat;
+            background-attachment: fixed;
+        }
+
+        .navbar {
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        @media (max-width: 768px) {
+            .hero-section {
+                height: 60vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navbar -->
+    <header class="fixed top-0 left-0 w-full z-50 bg-white bg-opacity-90 shadow-md navbar">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <img src="https://cdn.pixabay.com/photo/2014/04/03/00/41/chicken-309678_640.png" alt="Farm Logo" class="h-12 mr-3">
+                    <span class="text-2xl font-bold text-primary">PoultryCrest Farms</span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex space-x-6">
+                    <a href="#home" class="text-dark hover:text-primary font-medium">Home</a>
+                    <a href="#about" class="text-dark hover:text-primary font-medium">About Us</a>
+                    <a href="#purchase" class="text-dark hover:text-primary font-medium">Hens Purchase</a>
+                    <a href="#sale" class="text-dark hover:text-primary font-medium">Hens Sale</a>
+                    <a href="#feed" class="text-dark hover:text-primary font-medium">Feed & Supplies</a>
+                    <a href="#contact" class="text-dark hover:text-primary font-medium">Contact Us</a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-button" class="md:hidden text-dark text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white w-full shadow-lg">
+            <div class="container mx-auto px-4 py-2">
+                <nav class="flex flex-col space-y-3 pb-3">
+                    <a href="#home" class="text-dark hover:text-primary font-medium">Home</a>
+                    <a href="#about" class="text-dark hover:text-primary font-medium">About Us</a>
+                    <a href="#purchase" class="text-dark hover:text-primary font-medium">Hens Purchase</a>
+                    <a href="#sale" class="text-dark hover:text-primary font-medium">Hens Sale</a>
+                    <a href="#feed" class="text-dark hover:text-primary font-medium">Feed & Supplies</a>
+                    <a href="#contact" class="text-dark hover:text-primary font-medium">Contact Us</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section pt-24">
+        <div class="swiper hero-swiper">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                    <div class="hero-section w-full h-full bg-cover bg-center" style="background-image: url('https://cdn.pixabay.com/photo/2020/05/15/14/03/hen-5173515_1280.jpg')">
+                        <div class="hero-overlay w-full h-full flex items-center">
+                            <div class="container mx-auto px-4">
+                                <div class="max-w-3xl text-white" data-aos="fade-right">
+                                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-4">Healthy Hens, Healthy Business</h1>
+                                    <p class="text-xl mb-8">Your trusted partner in poultry farming excellence since 2005.</p>
+                                    <a href="#categories" class="bg-primary hover:bg-opacity-90 text-white font-bold py-3 px-6 rounded-lg transition duration-300">Explore Services</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="hero-section w-full h-full bg-cover bg-center" style="background-image: url('https://cdn.pixabay.com/photo/2017/01/15/15/48/fowl-1981855_1280.jpg')">
+                        <div class="hero-overlay w-full h-full flex items-center">
+                            <div class="container mx-auto px-4">
+                                <div class="max-w-3xl text-white" data-aos="fade-right">
+                                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-4">Premium Quality Hens</h1>
+                                    <p class="text-xl mb-8">We raise the healthiest birds for optimal production.</p>
+                                    <a href="#categories" class="bg-primary hover:bg-opacity-90 text-white font-bold py-3 px-6 rounded-lg transition duration-300">Our Varieties</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="hero-section w-full h-full bg-cover bg-center" style="background-image: url('https://cdn.pixabay.com/photo/2017/07/20/15/21/chicken-coop-2522623_1280.jpg')">
+                        <div class="hero-overlay w-full h-full flex items-center">
+                            <div class="container mx-auto px-4">
+                                <div class="max-w-3xl text-white" data-aos="fade-right">
+                                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-4">State-of-the-Art Facilities</h1>
+                                    <p class="text-xl mb-8">Modern housing and technology for optimum poultry care.</p>
+                                    <a href="#about" class="bg-primary hover:bg-opacity-90 text-white font-bold py-3 px-6 rounded-lg transition duration-300">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="swiper-pagination"></div>
+            <div class="swiper-button-next text-white"></div>
+            <div class="swiper-button-prev text-white"></div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl font-bold text-dark">Our Services</h2>
+                <div class="w-20 h-1 bg-primary mx-auto my-4"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">Comprehensive solutions for all your poultry farming needs.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-white rounded-xl shadow-lg p-6 text-center card-hover transition-all duration-300" data-aos="fade-up" data-aos-delay="100">
+                    <div class="bg-primary bg-opacity-10 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-shopping-cart text-3xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Purchase Hens</h3>
+                    <p class="text-gray-600">Find quality hens for your poultry needs.</p>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg p-6 text-center card-hover transition-all duration-300" data-aos="fade-up" data-aos-delay="200">
+                    <div class="bg-primary bg-opacity-10 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-tags text-3xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Sell Hens</h3>
+                    <p class="text-gray-600">The best prices for your poultry products.</p>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg p-6 text-center card-hover transition-all duration-300" data-aos="fade-up" data-aos-delay="300">
+                    <div class="bg-primary bg-opacity-10 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-drumstick-bite text-3xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Feed Stock</h3>
+                    <p class="text-gray-600">Premium quality feed for healthy birds.</p>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg p-6 text-center card-hover transition-all duration-300" data-aos="fade-up" data-aos-delay="400">
+                    <div class="bg-primary bg-opacity-10 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-clipboard-list text-3xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Mortality Records</h3>
+                    <p class="text-gray-600">Track and manage health statistics.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners Section -->
+    <section class="py-16 texture-bg">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl font-bold text-white">Our Partners</h2>
+                <div class="w-20 h-1 bg-secondary mx-auto my-4"></div>
+                <p class="text-gray-300 max-w-2xl mx-auto">Working together with the industry's finest to deliver excellence.</p>
+            </div>
+
+            <div class="partners-slider">
+                <div class="swiper partners-swiper">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            <div class="bg-white rounded-lg p-6">
+                                <img src="https://cdn.pixabay.com/photo/2017/01/31/13/14/animal-2023924_640.png" alt="Partner Logo" class="mx-auto">
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="bg-white rounded-lg p-6">
+                                <img src="https://cdn.pixabay.com/photo/2016/12/17/15/50/logo-1913689_640.png" alt="Partner Logo" class="mx-auto">
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="bg-white rounded-lg p-6">
+                                <img src="https://cdn.pixabay.com/photo/2017/03/16/21/18/logo-2150297_640.png" alt="Partner Logo" class="mx-auto">
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="bg-white rounded-lg p-6">
+                                <img src="https://cdn.pixabay.com/photo/2015/12/11/11/43/google-1087231_640.png" alt="Partner Logo" class="mx-auto">
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="bg-white rounded-lg p-6">
+                                <img src="https://cdn.pixabay.com/photo/2017/08/05/11/16/logo-2582747_640.png" alt="Partner Logo" class="mx-auto">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Management Shortcuts Section -->
+    <section id="management" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl font-bold text-dark">Management Shortcuts</h2>
+                <div class="w-20 h-1 bg-primary mx-auto my-4"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">Quick access to essential farm management tools.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover transition-all duration-300" data-aos="fade-up" data-aos-delay="100">
+                    <div class="bg-primary h-2"></div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-center mb-4">
+                            <div class="bg-primary bg-opacity-10 w-16 h-16 rounded-full flex items-center justify-center">
+                                <i class="fas fa-file-invoice text-2xl text-primary"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2 text-center">New Purchase Entry</h3>
+                        <p class="text-gray-600 text-center mb-4">Record new hen purchases with details.</p>
+                        <a href="javascript:void(0)" class="block text-center bg-primary hover:bg-opacity-90 text-white font-bold py-2 px-4 rounded transition duration-300">Create Entry</a>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover transition-all duration-300" data-aos="fade-up" data-aos-delay="200">
+                    <div class="bg-secondary h-2"></div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-center mb-4">
+                            <div class="bg-secondary bg-opacity-10 w-16 h-16 rounded-full flex items-center justify-center">
+                                <i class="fas fa-cash-register text-2xl text-secondary"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2 text-center">New Sale Entry</h3>
+                        <p class="text-gray-600 text-center mb-4">Record your poultry sales data.</p>
+                        <a href="javascript:void(0)" class="block text-center bg-secondary hover:bg-opacity-90 text-white font-bold py-2 px-4 rounded transition duration-300">Create Sale</a>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover transition-all duration-300" data-aos="fade-up" data-aos-delay="300">
+                    <div class="bg-primary h-2"></div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-center mb-4">
+                            <div class="bg-primary bg-opacity-10 w-16 h-16 rounded-full flex items-center justify-center">
+                                <i class="fas fa-history text-2xl text-primary"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2 text-center">Purchase History</h3>
+                        <p class="text-gray-600 text-center mb-4">Review past purchase records.</p>
+                        <a href="javascript:void(0)" class="block text-center bg-primary hover:bg-opacity-90 text-white font-bold py-2 px-4 rounded transition duration-300">View History</a>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover transition-all duration-300" data-aos="fade-up" data-aos-delay="400">
+                    <div class="bg-secondary h-2"></div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-center mb-4">
+                            <div class="bg-secondary bg-opacity-10 w-16 h-16 rounded-full flex items-center justify-center">
+                                <i class="fas fa-chart-line text-2xl text-secondary"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2 text-center">Sales History</h3>
+                        <p class="text-gray-600 text-center mb-4">Analyze your sales performance.</p>
+                        <a href="javascript:void(0)" class="block text-center bg-secondary hover:bg-opacity-90 text-white font-bold py-2 px-4 rounded transition duration-300">View Sales</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <div class="w-full lg:w-1/2" data-aos="fade-right">
+                    <img src="https://cdn.pixabay.com/photo/2018/05/10/13/41/hen-3387485_1280.jpg" alt="Poultry Farm" class="rounded-lg shadow-xl w-full h-auto">
+                </div>
+                
+                <div class="w-full lg:w-1/2" data-aos="fade-left">
+                    <h2 class="text-3xl font-bold text-dark mb-6">About PoultryCrest Farms</h2>
+                    <div class="w-20 h-1 bg-primary mb-6"></div>
+                    
+                    <p class="text-gray-700 mb-6 leading-relaxed">
+                        Founded in 2005, PoultryCrest Farms has grown to become one of the region's most trusted poultry providers. 
+                        Our commitment to ethical farming practices and the health of our birds is evident in everything we do.
+                    </p>
+                    
+                    <h3 class="text-xl font-semibold text-dark mb-3">Our Mission</h3>
+                    <p class="text-gray-700 mb-6 leading-relaxed">
+                        To provide the highest quality poultry products while maintaining ethical standards and sustainable farming practices that respect our environment and community.
+                    </p>
+                    
+                    <h3 class="text-xl font-semibold text-dark mb-3">Our Vision</h3>
+                    <p class="text-gray-700 mb-6 leading-relaxed">
+                        To become the leading poultry farm known for excellence in bird health, product quality, and customer satisfaction, while pioneering innovation in sustainable poultry farming.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-4">
+                        <div class="bg-gray-100 rounded-lg p-4 flex items-center">
+                            <div class="bg-primary text-white rounded-full w-12 h-12 flex items-center justify-center mr-4">
+                                <i class="fas fa-award"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">Quality Certified</h4>
+                                <p class="text-sm text-gray-600">ISO 9001:2015</p>
+                            </div>
+                        </div>
+                        <div class="bg-gray-100 rounded-lg p-4 flex items-center">
+                            <div class="bg-primary text-white rounded-full w-12 h-12 flex items-center justify-center mr-4">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">Experienced Team</h4>
+                                <p class="text-sm text-gray-600">20+ Years Combined</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Us Section -->
+    <section id="contact" class="py-16 texture-bg">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl font-bold text-white">Contact Us</h2>
+                <div class="w-20 h-1 bg-secondary mx-auto my-4"></div>
+                <p class="text-gray-300 max-w-2xl mx-auto">Reach out to us for more information or to schedule a visit.</p>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-12">
+                <div class="w-full lg:w-1/2 bg-white rounded-lg shadow-xl p-8" data-aos="fade-right">
+                    <h3 class="text-2xl font-semibold mb-6">Get In Touch</h3>
+                    
+                    <form id="contact-form">
+                        <div class="mb-6">
+                            <label for="name" class="block text-gray-700 mb-2">Name</label>
+                            <input type="text" id="name" name="name" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Your name" required>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="phone" class="block text-gray-700 mb-2">Phone</label>
+                            <input type="tel" id="phone" name="phone" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Your phone number" required>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="message" class="block text-gray-700 mb-2">Message</label>
+                            <textarea id="message" name="message" rows="5" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Your message" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="bg-primary text-white font-bold py-3 px-6 rounded-lg hover:bg-opacity-90 transition duration-300 w-full">Submit Message</button>
+                    </form>
+                </div>
+                
+                <div class="w-full lg:w-1/2" data-aos="fade-left">
+                    <div class="bg-white rounded-lg shadow-xl p-8 mb-8">
+                        <h3 class="text-2xl font-semibold mb-6">Contact Information</h3>
+                        
+                        <div class="flex items-start mb-6">
+                            <div class="bg-primary text-white rounded-full w-12 h-12 flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-lg">Address</h4>
+                                <p class="text-gray-600">123 Farm Road, Poultry District, Country - 12345</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start mb-6">
+                            <div class="bg-primary text-white rounded-full w-12 h-12 flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-lg">Phone</h4>
+                                <p class="text-gray-600">+1 (123) 456-7890</p>
+                                <p class="text-gray-600">+1 (987) 654-3210</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-primary text-white rounded-full w-12 h-12 flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-lg">Email</h4>
+                                <p class="text-gray-600">info@poultrycrestfarms.com</p>
+                                <p class="text-gray-600">sales@poultrycrestfarms.com</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="rounded-lg overflow-hidden shadow-xl" data-aos="zoom-in">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3024.2219901290355!2d-74.00369368400567!3d40.71312937933185!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25a23e28c1191%3A0x49f75d3281df052a!2s150%20Park%20Row%2C%20New%20York%2C%20NY%2010007%2C%20USA!5e0!3m2!1sen!2sin!4v1580891327977!5m2!1sen!2sin"
+                            width="100%" 
+                            height="300" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-gray-300">
+        <div class="container mx-auto px-4 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <img src="https://cdn.pixabay.com/photo/2014/04/03/00/41/chicken-309678_640.png" alt="Farm Logo" class="h-10 mr-3">
+                        <span class="text-xl font-bold text-white">PoultryCrest Farms</span>
+                    </div>
+                    <p class="mb-4">Your trusted partner in poultry farming excellence since 2005.</p>
+                    <div class="flex space-x-4">
+                        <a href="javascript:void(0)" class="text-gray-400 hover:text-white transition-colors duration-300">
+                            <i class="fab fa-facebook-f text-xl"></i>
+                        </a>
+                        <a href="javascript:void(0)" class="text-gray-400 hover:text-white transition-colors duration-300">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                        <a href="javascript:void(0)" class="text-gray-400 hover:text-white transition-colors duration-300">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                        <a href="javascript:void(0)" class="text-gray-400 hover:text-white transition-colors duration-300">
+                            <i class="fab fa-linkedin-in text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold text-white mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="hover:text-white transition-colors duration-300">Home</a></li>
+                        <li><a href="#about" class="hover:text-white transition-colors duration-300">About Us</a></li>
+                        <li><a href="#purchase" class="hover:text-white transition-colors duration-300">Hens Purchase</a></li>
+                        <li><a href="#sale" class="hover:text-white transition-colors duration-300">Hens Sale</a></li>
+                        <li><a href="#feed" class="hover:text-white transition-colors duration-300">Feed & Supplies</a></li>
+                        <li><a href="#contact" class="hover:text-white transition-colors duration-300">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold text-white mb-4">Services</h3>
+                    <ul class="space-y-2">
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors duration-300">Poultry Supplies</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors duration-300">Hen Varieties</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors duration-300">Farm Consulting</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors duration-300">Feed Solutions</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors duration-300">Health Management</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold text-white mb-4">Working Hours</h3>
+                    <ul class="space-y-2">
+                        <li>Monday - Friday: 8am - 6pm</li>
+                        <li>Saturday: 9am - 4pm</li>
+                        <li>Sunday: Closed</li>
+                    </ul>
+                    <div class="mt-4">
+                        <p class="font-semibold text-white">Need Emergency Help?</p>
+                        <p>Call: +1 (123) 456-7890</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-10 pt-6 flex flex-col md:flex-row justify-between items-center">
+                <p>&copy; 2025 PoultryCrest Farms. All rights reserved.</p>
+                <div class="mt-4 md:mt-0">
+                    <a href="javascript:void(0)" class="mx-2 hover:text-white transition-colors duration-300">Privacy Policy</a>
+                    <a href="javascript:void(0)" class="mx-2 hover:text-white transition-colors duration-300">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Button -->
+    <a href="javascript:void(0)" class="whatsapp-button bg-green-500 hover:bg-green-600 text-white rounded-full w-16 h-16 flex items-center justify-center shadow-lg transition-all duration-300">
+        <i class="fab fa-whatsapp text-3xl"></i>
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script id="app-script">
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            once: true,
+        });
+
+        // Mobile Menu Toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // Initialize Hero Slider
+        const heroSwiper = new Swiper('.hero-swiper', {
+            slidesPerView: 1,
+            spaceBetween: 0,
+            loop: true,
+            autoplay: {
+                delay: 5000,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+        });
+
+        // Initialize Partners Slider
+        const partnersSwiper = new Swiper('.partners-swiper', {
+            slidesPerView: 1,
+            spaceBetween: 20,
+            loop: true,
+            autoplay: {
+                delay: 3000,
+                disableOnInteraction: false,
+            },
+            breakpoints: {
+                640: {
+                    slidesPerView: 2,
+                },
+                768: {
+                    slidesPerView: 3,
+                },
+                1024: {
+                    slidesPerView: 4,
+                },
+            }
+        });
+
+        // Contact Form Submission
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const message = document.getElementById('message').value;
+
+            // This is a placeholder for the actual form submission API call
+            alert("Thank you for contacting us! This is a prototype. In the final version, your message will be sent to our team.");
+            
+            // Reset form fields
+            this.reset();
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId !== "#") {
+                    const target = document.querySelector(targetId);
+                    if (target) {
+                        window.scrollTo({
+                            top: target.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                        
+                        // If mobile menu is open, close it
+                        document.getElementById('mobile-menu').classList.add('hidden');
+                    }
+                }
+            });
+        });
+
+        // Add scroll event listener to add/remove header background
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('shadow-md');
+            } else {
+                header.classList.remove('shadow-md');
+            }
+        });
+    </script>
+</body>
+</html>
